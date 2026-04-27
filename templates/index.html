@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VC Startup Analyzer</title>
+    <style>
+        /* General body styling */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Container for the content */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Heading styling */
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Form and input field styling */
+        form {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            height: 120px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            resize: none;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        /* Analysis result styling */
+        .analysis {
+            background: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .analysis h2 {
+            margin-top: 0;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VC Startup Analyzer</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label for="team_info">Team Information:</label>
+                <textarea id="team_info" name="team_info" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="idea_info">Idea Information:</label>
+                <textarea id="idea_info" name="idea_info" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="investors_info">Investors Information:</label>
+                <textarea id="investors_info" name="investors_info" required></textarea>
+            </div>
+            <button type="submit">Analyze Startup</button>
+        </form>
+
+        {% if analysis %}
+        <div class="analysis">
+            <h2>Analysis Results</h2>
+            <pre>{{ analysis }}</pre>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
